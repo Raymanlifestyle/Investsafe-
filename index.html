@@ -3,582 +3,483 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InvestSafe — Gold Crypto Wallet & Dashboard</title>
+  <title>InvestSafe — Multi-Theme Crypto Wallet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #050813;
-      --surface: #0d1527;
-      --surface-2: #15223c;
-      --border: rgba(251, 191, 36, 0.22);
-      --border-soft: rgba(148, 163, 184, 0.18);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #fbbf24;
-      --gold-2: #d97706;
-      --emerald: #00f5a0;
-      --cyan: #00d9f5;
-      --rose: #fb7185;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(0, 217, 245, 0.12), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(0, 245, 160, 0.08), transparent 42%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 108px;
-    }
+    body { font-family: 'Inter', sans-serif; color: #f8fafc; min-height: 100vh; padding-bottom: 108px; transition: background 0.35s ease; }
     h1, h2, h3, h4, .brand { font-family: 'Space Grotesk', sans-serif; }
     .hidden { display: none !important; }
     a { color: inherit; text-decoration: none; }
 
-    /* Ticker */
-    .ticker-wrap { background: rgba(251, 191, 36, 0.09); border-bottom: 1px solid var(--border); overflow: hidden; white-space: nowrap; padding: 8px 0; font-size: 0.78rem; }
-    .ticker { display: inline-block; padding-left: 100%; animation: marquee 28s linear infinite; }
-    .ticker span { margin-right: 32px; font-weight: 600; color: var(--gold); }
+    /* Distinct Page Themes */
+    body.theme-landing { background: radial-gradient(circle at 15% 10%, rgba(251,191,36,0.18), transparent 40%), #050813; }
+    body.theme-auth { background: radial-gradient(circle at 50% 20%, rgba(168,85,247,0.28), transparent 48%), #090617; }
+    body.theme-home { background: radial-gradient(circle at 15% 10%, rgba(0,245,160,0.15), transparent 40%), #06121a; }
+    body.theme-history { background: radial-gradient(circle at 85% 12%, rgba(56,189,248,0.18), transparent 42%), #07101f; }
+    body.theme-fund { background: radial-gradient(circle at 20% 15%, rgba(20,184,166,0.2), transparent 42%), #061414; }
+    body.theme-rewards { background: radial-gradient(circle at 50% 12%, rgba(244,63,94,0.22), rgba(251,191,36,0.12) 45%, #120714); }
+    body.theme-profile { background: radial-gradient(circle at 80% 15%, rgba(59,130,246,0.22), transparent 42%), #070d1e; }
+    body.theme-admin { background: radial-gradient(circle at 50% 10%, rgba(239,68,68,0.22), transparent 45%), #14070a; }
+
+    .ticker-wrap { background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.1); overflow: hidden; white-space: nowrap; padding: 8px 0; font-size: 0.78rem; }
+    .ticker { display: inline-block; padding-left: 100%; animation: marquee 26s linear infinite; }
+    .ticker span { margin-right: 34px; font-weight: 600; color: #fde68a; }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    /* Header */
-    .header {
-      background: linear-gradient(160deg, #17233d 0%, #0d1527 60%, #070c18 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 18px 26px;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-    .wrap { max-width: 620px; margin: 0 auto; padding: 0 14px; }
-    .header .wrap { padding: 0; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; font-weight: 700; color: var(--gold); }
-    .shield-logo { width: 38px; height: 38px; filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.35)); }
-    .icon-btn {
-      width: 38px; height: 38px; border-radius: 12px;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.06);
-      color: var(--gold); cursor: pointer; margin-left: 6px; font-size: 1rem;
-    }
-
-    .card {
-      background: rgba(13, 21, 39, 0.94); border: 1px solid var(--border-soft);
-      border-radius: 20px; padding: 18px; margin-top: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
-    }
-    .guide-box {
-      background: rgba(251, 191, 36, 0.08); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px 12px; font-size: 0.79rem; color: #fde68a; margin-bottom: 12px;
-    }
-    .bal-card {
-      background: linear-gradient(145deg, #182644 0%, #0b1222 100%);
-      border: 1px solid var(--border); border-radius: 24px; padding: 20px; margin-top: 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(251, 191, 36, 0.08);
-    }
-    .bal-val { font-family: 'Space Grotesk', sans-serif; font-size: 2.05rem; font-weight: 700; margin-top: 6px; color: #fff; }
-    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-    .pill-gold { background: rgba(251, 191, 36, 0.16); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.3); }
-    .pill-green { background: rgba(0, 245, 160, 0.15); color: var(--emerald); }
-    .pill-rose { background: rgba(251, 113, 133, 0.16); color: var(--rose); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
-    .tile { background: #070d1b; border: 1px solid var(--border-soft); border-radius: 14px; padding: 12px; }
-    .field { margin-bottom: 11px; }
-    .field label { display: block; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid var(--border-soft); background: #060b16; color: var(--text); font-size: 0.9rem;
-    }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-    .btn { border: none; border-radius: 12px; padding: 11px 14px; font-weight: 700; cursor: pointer; font-size: 0.88rem; transition: transform 0.15s ease; }
+    header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px); background: rgba(5,8,19,0.82); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 12px 16px; }
+    .wrap { max-width: 660px; margin: 0 auto; padding: 0 14px; }
+    header .wrap { padding: 0; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 700; color: #fbbf24; }
+    .shield { width: 34px; height: 34px; }
+    .hdr-actions { display: flex; gap: 8px; align-items: center; }
+    .btn { border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer; font-size: 0.86rem; transition: transform 0.15s ease; }
     .btn:hover { transform: translateY(-1px); }
-    .btn-gold { width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #090d16; font-weight: 800; }
-    .btn-sec { background: var(--surface-2); color: #fff; border: 1px solid var(--border-soft); }
-    .btn-sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 8px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.76rem; border-radius: 9px; }
 
-    .feed-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-color: var(--border); }
-    .feed-anim { animation: fadeSlide 0.45s ease; }
-    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .profit-toast {
-      position: fixed; top: 76px; right: 14px; z-index: 50;
-      background: rgba(13, 21, 39, 0.96); border: 1px solid var(--gold);
-      border-radius: 14px; padding: 10px 14px; font-size: 0.78rem; color: var(--gold);
-      box-shadow: 0 10px 24px rgba(251, 191, 36, 0.22); animation: fadeSlide 0.3s ease;
+    .card { background: rgba(15,23,42,0.86); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 20px; margin-top: 16px; box-shadow: 0 14px 32px rgba(0,0,0,0.35); }
+    .guide { border-radius: 14px; padding: 10px 12px; font-size: 0.78rem; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
+    .tile { background: rgba(2,6,23,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 14px; }
+    .muted { color: #94a3b8; font-size: 0.83rem; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+
+    /* Landing Layout */
+    .hero-box { text-align: center; padding: 34px 18px; border-radius: 26px; margin-top: 18px; background: linear-gradient(150deg, rgba(251,191,36,0.18), rgba(15,23,42,0.92)); border: 1px solid rgba(251,191,36,0.35); }
+    .hero-box h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.1; margin: 12px 0; color: #fef3c7; }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #090d16; }
+
+    /* Auth Layout */
+    .auth-card { max-width: 440px; margin: 36px auto 0; border-color: rgba(192,132,252,0.45); background: linear-gradient(165deg, rgba(88,28,135,0.32), rgba(15,23,42,0.94)); }
+    .btn-violet { background: linear-gradient(135deg, #c084fc, #6366f1); color: #fff; width: 100%; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.8rem; color: #e2e8f0; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(2,6,23,0.75); color: #fff; font-size: 0.9rem; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tab-btn { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(2,6,23,0.5); color: #cbd5e1; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .tab-btn.active { background: #a855f7; color: #fff; border-color: #e9d5ff; }
+
+    /* Dashboard Home Layout */
+    .wallet-banner { border-radius: 26px; padding: 22px; margin-top: 16px; background: linear-gradient(135deg, rgba(0,245,160,0.22), rgba(0,217,245,0.12) 55%, rgba(15,23,42,0.95)); border: 1px solid rgba(0,245,160,0.4); }
+    .bal-big { font-family: 'Space Grotesk', sans-serif; font-size: 2.25rem; font-weight: 700; margin: 6px 0; color: #ecfdf5; }
+    .btn-emerald { background: linear-gradient(135deg, #00f5a0, #00d9f5); color: #041019; }
+
+    /* History Layout */
+    .history-card { border-left: 5px solid #38bdf8; }
+    .tx-row { padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.09); font-size: 0.84rem; }
+    .tx-row:last-child { border-bottom: none; }
+
+    /* Fund Layout */
+    .fund-card { border-top: 5px solid #14b8a6; }
+    .btn-teal { background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #041019; width: 100%; }
+
+    /* Rewards & Daily Spin Wheel */
+    .rewards-card { border: 1px solid rgba(244,63,94,0.45); background: linear-gradient(160deg, rgba(136,19,55,0.28), rgba(15,23,42,0.94)); }
+    .spin-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 0 18px; }
+    .pointer { width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 20px solid #fbbf24; margin-bottom: -10px; z-index: 2; }
+    .wheel {
+      width: 206px; height: 206px; border-radius: 50%; border: 6px solid #fbbf24;
+      background: conic-gradient(#00f5a0 0 60deg, #8b5cf6 60deg 120deg, #fbbf24 120deg 180deg, #00d9f5 180deg 240deg, #f43f5e 240deg 300deg, #f97316 300deg 360deg);
+      transition: transform 4s cubic-bezier(0.15, 0.72, 0.1, 0.99);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 34px rgba(251,191,36,0.35);
     }
+    .wheel::after { content: "SPIN"; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 0.85rem; width: 58px; height: 58px; border-radius: 50%; background: #090d16; border: 2px solid #fbbf24; display: flex; align-items: center; justify-content: center; color: #fde68a; }
 
-    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-    .tab-btn { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--border-soft); background: #070d1b; color: var(--muted); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
-    .tab-btn.active { background: var(--surface-2); color: var(--gold); border-color: var(--gold); }
-    .tx-item { padding: 10px 0; border-bottom: 1px solid var(--border-soft); font-size: 0.83rem; }
-    .tx-item:last-child { border-bottom: none; }
+    /* Profile & Admin */
+    .profile-card { border-top: 5px solid #3b82f6; }
+    .admin-card { border: 1px solid rgba(239,68,68,0.55); background: linear-gradient(160deg, rgba(127,29,29,0.28), rgba(15,23,42,0.95)); }
+    .btn-crimson { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
 
-    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(6, 10, 20, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding: 8px 6px 10px; }
-    .bottom-nav-inner { max-width: 620px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; text-align: center; }
-    .nav-btn { border: none; background: transparent; color: var(--muted); font-size: 0.7rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-    .nav-btn.active { color: var(--gold); font-weight: 700; }
-    .fund-fab { width: 54px; height: 54px; border-radius: 50%; border: 4px solid var(--bg); background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #090d16; font-size: 1.25rem; font-weight: 800; cursor: pointer; margin-top: -26px; box-shadow: 0 8px 20px rgba(251, 191, 36, 0.35); }
+    /* Bottom Nav */
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(5,8,19,0.95); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,0.12); padding: 8px 6px 10px; }
+    .bottom-nav-inner { max-width: 660px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; text-align: center; }
+    .nav-btn { border: none; background: transparent; color: #94a3b8; font-size: 0.7rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .nav-btn.active { color: #00f5a0; font-weight: 700; }
+    .fund-fab { width: 54px; height: 54px; border-radius: 50%; border: 4px solid #06121a; background: linear-gradient(135deg, #2dd4bf, #00f5a0); color: #041019; font-size: 1.25rem; cursor: pointer; margin-top: -26px; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
-    .modal { width: 100%; max-width: 400px; margin-top: 0; }
-    .muted { color: var(--muted); font-size: 0.82rem; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.84); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
+    .modal { width: 100%; max-width: 390px; margin-top: 0; }
+    .toast { position: fixed; top: 74px; right: 14px; z-index: 50; background: #0f172a; border: 1px solid #fbbf24; color: #fde68a; padding: 10px 14px; border-radius: 14px; font-size: 0.8rem; }
   </style>
 </head>
-<body>
+<body class="theme-landing">
   <div class="ticker-wrap">
     <div class="ticker">
-      <span>BTC $47,256.02</span>
-      <span>ETH $1,523.10</span>
-      <span>XRP ~$0.74</span>
-      <span>🛡 InvestSafe Gold Vault &amp; Verified Commissions</span>
+      <span>BTC $47,256.02</span><span>ETH $1,523.10</span><span>XRP ~$0.74</span><span>🎡 Daily Spin Rewards Active</span>
     </div>
   </div>
 
-  <header class="header">
+  <header>
     <div class="wrap">
-      <div class="top-bar">
-        <div class="brand">
-          <svg class="shield-logo" viewBox="0 0 48 48" fill="none" aria-label="InvestSafe Shield Logo">
-            <defs>
-              <linearGradient id="goldShield" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fde68a" />
-                <stop offset="50%" stop-color="#fbbf24" />
-                <stop offset="100%" stop-color="#b45309" />
-              </linearGradient>
-            </defs>
-            <path d="M24 4L40 10.5V23.5C40 33.4 33.2 41.2 24 44.5C14.8 41.2 8 33.4 8 23.5V10.5L24 4Z" fill="url(#goldShield)" />
-            <path d="M24 9.2L35.2 13.8V23.3C35.2 30.8 30.3 36.7 24 39.3C17.7 36.7 12.8 30.8 12.8 23.3V13.8L24 9.2Z" fill="#091120" />
-            <path d="M18.5 24.2L22.3 28L30.2 19.5" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>InvestSafe</span>
-        </div>
-        <div>
-          <button class="icon-btn" id="loginTripleBtn" onclick="handleLoginTap()" title="Login">👤</button>
-          <button class="icon-btn hidden" id="logoutBtn" onclick="signOut()" title="Sign Out">↪</button>
-        </div>
+      <div class="brand">
+        <svg class="shield" viewBox="0 0 48 48" fill="none">
+          <path d="M24 4L40 10.5V23.5C40 33.4 33.2 41.2 24 44.5C14.8 41.2 8 33.4 8 23.5V10.5L24 4Z" fill="#fbbf24"/>
+          <path d="M24 9.5L35 14V23.2C35 30.6 30.2 36.4 24 39C17.8 36.4 13 30.6 13 23.2V14L24 9.5Z" fill="#091120"/>
+          <path d="M18.5 24.2L22.3 28L30.2 19.5" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>InvestSafe</span>
       </div>
-      <h1 style="margin-top:16px; font-size:1.55rem;" id="heroTitle">Crypto Values, News &amp; Wallet Access</h1>
-      <p class="muted" id="heroSub" style="margin-top:4px;">Register, verify email, or log in before opening your wallet dashboard.</p>
+      <div class="hdr-actions">
+        <button class="btn btn-gold btn-sm" id="loginTripleBtn" onclick="handleLoginTap()">Login</button>
+        <button class="btn btn-crimson btn-sm hidden" id="logoutBtn" onclick="signOut()">Sign Out</button>
+      </div>
     </div>
   </header>
 
-  <div class="profit-toast hidden" id="profitToast"></div>
+  <div class="toast hidden" id="toast"></div>
 
   <main class="wrap">
-    <!-- 1. LANDING HOME (BEFORE LOGIN) -->
-    <section id="landingSection">
+    <!-- 1. SEPARATE HOME / LANDING PAGE -->
+    <section id="view-landing">
+      <div class="hero-box">
+        <span class="pill" style="background:rgba(251,191,36,0.2);color:#fde68a;">🛡 Gold Vault Showcase</span>
+        <h1>Market Values &amp; News First</h1>
+        <p class="muted" style="max-width:480px;margin:0 auto 18px;">Explore live prices, headlines, and verified payouts here. Tap <strong>Login</strong> above to move to the separate authentication screen.</p>
+        <button class="btn btn-gold" onclick="goAuth()">Go to Login Page</button>
+      </div>
+
       <div class="card">
-        <div class="guide-box"><strong>How to Navigate:</strong> Check live market values and news below, then use <strong>Login</strong>, <strong>Register</strong> (with email verification), or <strong>Recover</strong> to enter your wallet.</div>
         <h3>Market Snapshot</h3>
         <div class="grid-2">
-          <div class="tile"><div class="muted">BTC / USD</div><div class="bal-val" style="font-size:1.15rem;">$47,256.02</div></div>
-          <div class="tile"><div class="muted">ETH / USD</div><div class="bal-val" style="font-size:1.15rem;">$1,523.10</div></div>
-          <div class="tile"><div class="muted">XRP / USD</div><div class="bal-val" style="font-size:1.15rem;">~$0.74</div></div>
-          <div class="tile"><div class="muted">Welcome Credit</div><div class="bal-val" style="font-size:1.15rem; color:var(--gold);">$20.00</div></div>
+          <div class="tile"><div class="muted">BTC / USD</div><strong style="font-size:1.15rem;">$47,256.02</strong></div>
+          <div class="tile"><div class="muted">ETH / USD</div><strong style="font-size:1.15rem;">$1,523.10</strong></div>
+          <div class="tile"><div class="muted">XRP / USD</div><strong style="font-size:1.15rem;">~$0.74</strong></div>
+          <div class="tile"><div class="muted">Daily Spin</div><strong style="font-size:1.15rem;color:#fbbf24;">Up to $25</strong></div>
         </div>
       </div>
 
       <div class="card">
-        <h3>Latest Cryptocurrency News</h3>
-        <div class="tx-item"><strong>Options Expiry Volatility</strong><p class="muted">Holiday liquidity conditions can create sharp moves across BTC and ETH.</p></div>
-        <div class="tx-item"><strong>ETF Flow Monitoring</strong><p class="muted">Institutional inflows and custody standards remain central to market sentiment.</p></div>
+        <h3>Crypto News &amp; Payout Feed</h3>
+        <div class="tx-row"><strong>Options Expiry Watch</strong><div class="muted">Holiday liquidity can trigger sharp swings across majors.</div></div>
+        <div class="tx-row" id="landingFeed"><strong>Chidi O.</strong> <span class="muted">withdrew</span> <span style="color:#00f5a0;font-weight:700;">$1,420.00</span></div>
       </div>
+    </section>
 
-      <div class="card">
+    <!-- 2. SEPARATE LOGIN / REGISTER / RECOVER PAGE -->
+    <section id="view-auth" class="hidden">
+      <div class="card auth-card">
+        <div class="guide"><strong>Auth Tip:</strong> Single-tap Login opens this screen. <strong>Triple-tap Login</strong> in the header to unlock the hidden Admin passcode gate.</div>
         <div class="tabs">
-          <button class="tab-btn active" id="authTabLogin" onclick="setAuthMode('login')">Login</button>
-          <button class="tab-btn" id="authTabRegister" onclick="setAuthMode('register')">Register</button>
-          <button class="tab-btn" id="authTabRecover" onclick="setAuthMode('recover')">Recover</button>
+          <button class="tab-btn active" id="t-login" onclick="setMode('login')">Login</button>
+          <button class="tab-btn" id="t-register" onclick="setMode('register')">Register</button>
+          <button class="tab-btn" id="t-recover" onclick="setMode('recover')">Recover</button>
         </div>
         <form id="authForm">
-          <div class="field" id="nameField"><label>Full Name</label><input id="aName" type="text" placeholder="Your full name" /></div>
-          <div class="field"><label>Email Address</label><input id="aEmail" type="email" placeholder="you@domain.com" required /></div>
-          <div class="field" id="passField"><label>Password</label><input id="aPass" type="password" minlength="4" placeholder="Enter password" /></div>
-          <div class="field" id="refField"><label>Referral Code (Optional)</label><input id="aRef" type="text" placeholder="Optional invite code" /></div>
-          <button class="btn btn-gold" id="authSubmitBtn" type="submit">Login</button>
+          <div class="field hidden" id="fName"><label>Full Name</label><input id="aName" type="text" placeholder="Full name" /></div>
+          <div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@domain.com" required /></div>
+          <div class="field" id="fPass"><label>Password</label><input id="aPass" type="password" minlength="4" placeholder="Password" /></div>
+          <div class="field hidden" id="fRef"><label>Referral Code (Optional)</label><input id="aRef" type="text" placeholder="Invite code" /></div>
+          <button class="btn btn-violet" id="authSubmit" type="submit">Login</button>
         </form>
-        <div id="verifyBox" class="hidden" style="margin-top:12px;">
-          <p class="muted" style="margin-bottom:8px;">Email verification code: <strong id="otpHint" style="color:var(--gold);"></strong></p>
-          <div style="display:flex; gap:8px;">
-            <input id="otpInput" type="text" placeholder="6-digit code" />
-            <button class="btn btn-sec btn-sm" onclick="verifyOtp()">Verify</button>
+        <div id="otpBox" class="hidden" style="margin-top:12px;">
+          <p class="muted">Verification Code: <strong id="otpCode" style="color:#fde68a;"></strong></p>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <input id="otpInput" placeholder="6-digit code" />
+            <button class="btn btn-gold btn-sm" onclick="verifyOtp()">Verify</button>
           </div>
+        </div>
+        <button class="btn btn-sm" style="background:transparent;color:#cbd5e1;margin-top:12px;" onclick="showView('landing')">← Back to Home</button>
+      </div>
+    </section>
+
+    <!-- 3. DASHBOARD HOME (EMERALD/CYAN BENTO) -->
+    <section id="view-home" class="hidden">
+      <div class="wallet-banner">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill" style="background:rgba(0,0,0,0.35);color:#00f5a0;" id="kycPill">KYC: Pending</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select id="currSel" onchange="renderDashboard()" style="width:auto;padding:5px 9px;">
+              <option value="USD">USD ($)</option><option value="BTC">BTC (₿)</option>
+            </select>
+            <button class="btn btn-sm" style="background:rgba(0,0,0,0.35);color:#fff;" onclick="hideBal=!hideBal;renderDashboard()">👁</button>
+          </div>
+        </div>
+        <div class="bal-big" id="balOut">$0.00</div>
+        <span class="pill" style="background:rgba(251,191,36,0.2);color:#fde68a;" id="cbOut">Cashback $0.00</span>
+        <div style="margin-top:14px;"><button class="btn btn-emerald" style="width:100%;" onclick="showView('fund')">Fund Wallet</button></div>
+      </div>
+      <div class="card">
+        <div class="guide"><strong>Dashboard Guide:</strong> Toggle USD/BTC, hide your balance, check announcements, or jump to the Daily Spin in Rewards.</div>
+        <h3>Welcome, <span id="uGreet" style="color:#00f5a0;">Investor</span></h3>
+        <p class="muted" id="annOut" style="margin-top:6px;">No announcements.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <a class="btn btn-gold btn-sm" href="https://wa.me/2348000000000" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-emerald btn-sm" href="https://t.me/InvestSafeCrypto" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn-violet btn-sm" style="width:auto;" href="mailto:support@investsafe.example">Email</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. DASHBOARD (AFTER LOGIN) -->
-    <section id="appSection" class="hidden">
-      <div class="bal-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="muted">Available Balance</span>
-          <div>
-            <span class="pill pill-gold" id="kycBadge">KYC: Pending</span>
-            <button class="icon-btn" onclick="toggleEye()">👁</button>
-          </div>
-        </div>
-        <div class="bal-val" id="balDisplay">$0.00</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;">
-          <span class="pill pill-green" id="cashbackDisplay">Cashback $0.00</span>
-          <select id="currSelect" onchange="render()" style="width:auto; padding:5px 10px;">
-            <option value="USD">USD ($)</option>
-            <option value="BTC">BTC (₿)</option>
-          </select>
-        </div>
-        <div style="margin-top:14px;">
-          <button class="btn btn-gold" onclick="openPage('fund')">Fund Wallet</button>
-        </div>
-      </div>
-
-      <div class="card feed-bar" id="feedBar"></div>
-
-      <!-- HOME -->
-      <div id="page-home" class="card">
-        <div class="guide-box"><strong>Home Guide:</strong> View your greeting, announcements, live crypto news, and direct support channels. Tap <strong>Fund Wallet</strong> or the bottom bar to switch sections.</div>
-        <h3>Welcome, <span id="greetName" style="color:var(--gold);">Investor</span></h3>
-        <p class="muted" id="annDisplay" style="margin-top:6px;">No announcements published yet.</p>
-        <div class="tx-item" style="margin-top:10px;"><strong>Crypto Brief</strong><p class="muted">Monitor volatility around major expiries and verify all deposit references.</p></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <a class="btn btn-sec btn-sm" href="https://wa.me/2348000000000" target="_blank" rel="noopener">WhatsApp</a>
-          <a class="btn btn-sec btn-sm" href="https://t.me/InvestSafeCrypto" target="_blank" rel="noopener">Telegram</a>
-          <a class="btn btn-sec btn-sm" href="mailto:support@investsafe.example">Email</a>
-        </div>
-      </div>
-
-      <!-- HISTORY -->
-      <div id="page-history" class="card hidden">
-        <div class="guide-box"><strong>History Guide:</strong> Switch between <strong>Deposits</strong>, <strong>Withdrawals</strong>, and <strong>Records</strong>. Payment details remain <em>pending until admin approval</em>.</div>
-        <h3>Transaction History</h3>
+    <!-- 4. HISTORY (COBALT LEDGER) -->
+    <section id="view-history" class="hidden">
+      <div class="card history-card">
+        <div class="guide"><strong>History Guide:</strong> Deposits and withdrawals show payment details and stay <em>pending until admin approval</em>.</div>
+        <h3>Transaction Ledger</h3>
         <div class="tabs" style="margin-top:10px;">
-          <button class="tab-btn active" id="hTabDep" onclick="setHistTab('deposit')">Deposits</button>
-          <button class="tab-btn" id="hTabWd" onclick="setHistTab('withdrawal')">Withdrawals</button>
-          <button class="tab-btn" id="hTabAll" onclick="setHistTab('all')">Records</button>
+          <button class="tab-btn active" id="h-deposit" onclick="setHist('deposit')">Deposits</button>
+          <button class="tab-btn" id="h-withdrawal" onclick="setHist('withdrawal')">Withdrawals</button>
+          <button class="tab-btn" id="h-all" onclick="setHist('all')">Records</button>
         </div>
-        <div id="historyList"></div>
+        <div id="histList"></div>
       </div>
+    </section>
 
-      <!-- FUND -->
-      <div id="page-fund" class="card hidden">
-        <div class="guide-box"><strong>Fund Guide:</strong> Follow the deposit instructions carefully, enter your payment reference or withdrawal destination, and track approval in <strong>History</strong>.</div>
-        <h3>Professional Deposit Instructions</h3>
-        <p class="muted" id="depInfoDisplay" style="background:#060b16; padding:12px; border-radius:12px; border:1px solid var(--border); margin:8px 0 12px;"></p>
-        <form id="depositForm">
-          <div class="field"><label>Payment Method</label><select id="depMethod"><option>USDT (TRC20)</option><option>Bitcoin (BTC)</option><option>Wire Transfer</option></select></div>
-          <div class="field"><label>Deposit Payment Details / Reference</label><input id="depDetails" type="text" placeholder="Tx hash or sender details" required /></div>
+    <!-- 5. FUND (TEAL VAULT) -->
+    <section id="view-fund" class="hidden">
+      <div class="card fund-card">
+        <div class="guide"><strong>Fund Guide:</strong> Follow the deposit instructions before submitting payment details; withdrawals require destination info.</div>
+        <h3>Deposit Instructions</h3>
+        <p class="muted" id="depInfoOut" style="margin:8px 0 14px;padding:10px;border-radius:12px;background:rgba(2,6,23,0.6);"></p>
+        <form id="depForm">
+          <div class="field"><label>Method</label><select id="depMethod"><option>USDT (TRC20)</option><option>Bitcoin (BTC)</option><option>Wire Transfer</option></select></div>
+          <div class="field"><label>Payment Details / Hash</label><input id="depDetails" required /></div>
           <div class="field"><label>Amount (USD)</label><input id="depAmt" type="number" min="1" step="0.01" required /></div>
-          <button class="btn btn-gold" type="submit">Submit Deposit (Pending Admin Approval)</button>
+          <button class="btn btn-teal" type="submit">Submit Deposit (Pending Approval)</button>
         </form>
-
-        <h3 style="margin-top:20px;">Request Withdrawal</h3>
-        <form id="withdrawForm" style="margin-top:8px;">
-          <div class="field"><label>Withdrawal Payment Details</label><input id="wdDetails" type="text" placeholder="Wallet address or bank account details" required /></div>
+        <h3 style="margin-top:20px;">Withdraw</h3>
+        <form id="wdForm" style="margin-top:8px;">
+          <div class="field"><label>Withdrawal Destination</label><input id="wdDetails" required /></div>
           <div class="field"><label>Amount (USD)</label><input id="wdAmt" type="number" min="1" step="0.01" required /></div>
-          <button class="btn btn-sec" style="width:100%;" type="submit">Submit Withdrawal (Pending Admin Approval)</button>
+          <button class="btn btn-gold" style="width:100%;" type="submit">Submit Withdrawal (Pending Approval)</button>
         </form>
       </div>
+    </section>
 
-      <!-- REWARDS -->
-      <div id="page-rewards" class="card hidden">
-        <div class="guide-box"><strong>Rewards Guide:</strong> Copy your referral link and invite others. Commissions are calculated strictly from Admin-approved deposit transactions.</div>
-        <h3>Referral Guidelines &amp; Rewards</h3>
-        <p class="muted" style="margin:6px 0 10px;">1. Share your link. 2. Friends register. 3. Verified deposits trigger your commission.</p>
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <input id="refLinkOut" readonly />
-          <button class="btn btn-gold btn-sm" onclick="copyRef()">Copy</button>
+    <!-- 6. REWARDS + DAILY SPIN (ROSE/GOLD ARCADE) -->
+    <section id="view-rewards" class="hidden">
+      <div class="card rewards-card">
+        <div class="guide"><strong>Rewards Guide:</strong> Spin once every 24 hours for bonus USD, and earn referral commissions from Admin-approved deposits.</div>
+        <h3>🎡 Daily Lucky Spin</h3>
+        <div class="spin-stage">
+          <div class="pointer"></div>
+          <div class="wheel" id="wheel"></div>
+          <button class="btn btn-gold" id="spinBtn" onclick="spinWheel()">Spin Now</button>
+          <div class="muted" id="spinStatus">Ready for today's spin!</div>
+        </div>
+        <h3>Referral Program</h3>
+        <div style="display:flex;gap:8px;margin:8px 0 12px;">
+          <input id="refLink" readonly />
+          <button class="btn btn-emerald btn-sm" onclick="navigator.clipboard?.writeText(refLink.value);alert('Copied')">Copy</button>
         </div>
         <div class="grid-2">
-          <div class="tile"><div class="muted">Referrals</div><strong id="refCountOut">0</strong></div>
-          <div class="tile"><div class="muted">Verified Commission</div><strong id="refCommOut" style="color:var(--gold);">$0.00</strong></div>
+          <div class="tile"><div class="muted">Referrals</div><strong id="refCount">0</strong></div>
+          <div class="tile"><div class="muted">Verified Commission</div><strong id="refComm" style="color:#fbbf24;">$0.00</strong></div>
         </div>
       </div>
+    </section>
 
-      <!-- PROFILE -->
-      <div id="page-profile" class="card hidden">
-        <div class="guide-box"><strong>Profile Guide:</strong> Review your account metadata, submit a KYC reference, inspect login sessions, or sign out safely.</div>
-        <h3>Profile, KYC &amp; Session Management</h3>
-        <p class="muted" id="profMeta" style="margin:6px 0 10px;"></p>
-        <div class="field"><label>KYC Verification Reference</label><input id="kycInput" type="text" placeholder="Enter ID reference" /></div>
-        <button class="btn btn-sec btn-sm" onclick="submitKyc()">Submit KYC</button>
-        <h4 style="margin-top:14px;">Login &amp; Session Activity</h4>
-        <div id="sessionList"></div>
-        <button class="btn btn-gold" style="margin-top:14px;" onclick="signOut()">Sign Out</button>
+    <!-- 7. PROFILE (BLUE SECURITY) -->
+    <section id="view-profile" class="hidden">
+      <div class="card profile-card">
+        <div class="guide"><strong>Profile Guide:</strong> Verify your KYC reference, inspect recent login sessions, or sign out.</div>
+        <h3>Account &amp; Security</h3>
+        <p class="muted" id="profInfo" style="margin:8px 0 12px;"></p>
+        <div class="field"><label>KYC Reference</label><input id="kycRef" placeholder="ID number / reference" /></div>
+        <button class="btn btn-violet btn-sm" style="width:auto;" onclick="saveKyc()">Submit KYC</button>
+        <h4 style="margin-top:16px;">Session History</h4>
+        <div id="sessList"></div>
       </div>
+    </section>
 
-      <!-- ADMIN PANEL (HIDDEN UNTIL TRIPLE-TAP LOGIN) -->
-      <div id="page-admin" class="card hidden">
-        <div class="guide-box"><strong>Admin Guide:</strong> Update deposit instructions, announcements, referral rate, currencies, user balances, and audit-logged approvals.</div>
-        <h3 style="color:var(--gold);">Admin Control Panel</h3>
-        <div class="field" style="margin-top:10px;"><label>Deposit Instructions</label><textarea id="admDepInfo" rows="2"></textarea></div>
-        <div class="field"><label>Announcement</label><input id="admAnn" type="text" /></div>
+    <!-- 8. ADMIN (CRIMSON COMMAND) -->
+    <section id="view-admin" class="hidden">
+      <div class="card admin-card">
+        <div class="guide"><strong>Admin Guide:</strong> Approve/reject deposits &amp; withdrawals, adjust balances, update instructions/announcements, and audit logs.</div>
+        <h3 style="color:#fca5a5;">Admin Console</h3>
+        <div class="field" style="margin-top:10px;"><label>Deposit Instructions</label><textarea id="admDep" rows="2"></textarea></div>
+        <div class="field"><label>Announcement</label><input id="admAnn" /></div>
         <div class="grid-2">
-          <div class="field"><label>Referral Rate (%)</label><input id="admRefRate" type="number" min="0" max="50" step="0.5" /></div>
-          <div class="field"><label>Primary Currency</label><select id="admCurr"><option value="USD">USD ($)</option><option value="BTC">BTC (₿)</option></select></div>
+          <div class="field"><label>Referral Rate (%)</label><input id="admRate" type="number" step="0.5" min="0" /></div>
+          <div class="field"><label>Default Currency</label><select id="admCurr"><option value="USD">USD</option><option value="BTC">BTC</option></select></div>
         </div>
-        <button class="btn btn-sec btn-sm" style="margin-bottom:12px;" onclick="saveAdmSettings()">Save Settings &amp; Report</button>
-
-        <div class="field"><label>Add / Deduct User Balance (USD)</label>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <select id="admUserSelect" style="flex:1;"></select>
-            <input id="admAdjAmt" type="number" step="0.01" placeholder="+/- USD" style="width:120px;" />
-            <button class="btn btn-gold btn-sm" onclick="adjustBalance()">Apply</button>
-          </div>
+        <button class="btn btn-gold btn-sm" onclick="saveAdmin()">Save Settings</button>
+        <div class="field" style="margin-top:14px;"><label>Adjust User Balance (USD)</label>
+          <div style="display:flex;gap:6px;"><select id="admUser"></select><input id="admAdj" type="number" step="0.01" placeholder="+/- USD" style="width:110px;" /><button class="btn btn-emerald btn-sm" onclick="adjBal()">Apply</button></div>
         </div>
-
-        <h4>Platform Report</h4>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div class="tile"><div class="muted">Users</div><strong id="repUsers">0</strong></div>
-          <div class="tile"><div class="muted">Pending Tx</div><strong id="repPending">0</strong></div>
-        </div>
-
-        <h4>Deposits &amp; Withdrawals</h4>
-        <div id="admTxList"></div>
-        <h4 style="margin-top:12px;">Auditable Activity Log</h4>
-        <div id="admAuditList"></div>
+        <h4 style="margin-top:12px;">Requests</h4><div id="admTx"></div>
+        <h4 style="margin-top:12px;">Audit Log</h4><div id="admAudit"></div>
       </div>
     </section>
   </main>
 
   <nav class="bottom-nav hidden" id="bottomNav">
     <div class="bottom-nav-inner">
-      <button class="nav-btn active" id="nav-home" onclick="openPage('home')"><span>🏠</span>Home</button>
-      <button class="nav-btn" id="nav-history" onclick="openPage('history')"><span>📜</span>History</button>
-      <button class="fund-fab" onclick="openPage('fund')" title="Fund">💳</button>
-      <button class="nav-btn" id="nav-rewards" onclick="openPage('rewards')"><span>🎁</span>Rewards</button>
-      <button class="nav-btn" id="nav-profile" onclick="openPage('profile')"><span>👤</span>Profile</button>
+      <button class="nav-btn active" id="n-home" onclick="showView('home')"><span>🏠</span>Home</button>
+      <button class="nav-btn" id="n-history" onclick="showView('history')"><span>📜</span>History</button>
+      <button class="fund-fab" onclick="showView('fund')">💳</button>
+      <button class="nav-btn" id="n-rewards" onclick="showView('rewards')"><span>🎡</span>Rewards</button>
+      <button class="nav-btn" id="n-profile" onclick="showView('profile')"><span>👤</span>Profile</button>
     </div>
   </nav>
 
-  <div class="modal-bg hidden" id="adminGate">
-    <div class="card modal">
-      <h3 style="color:var(--gold);">Restricted Admin Passcode</h3>
-      <p class="muted" style="margin:6px 0 10px;">Set or enter your local Admin passcode.</p>
-      <form id="adminGateForm">
-        <div class="field"><input id="adminPass" type="password" required /></div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-gold" type="submit">Unlock</button>
-          <button class="btn btn-sec" type="button" onclick="document.getElementById('adminGate').classList.add('hidden')">Cancel</button>
+  <div class="modal-bg hidden" id="adminModal">
+    <div class="card modal admin-card">
+      <h3 style="color:#fca5a5;">Admin Passcode</h3>
+      <p class="muted" style="margin:6px 0 10px;">Set or enter your Admin passcode.</p>
+      <form id="adminGate">
+        <div class="field"><input id="admPass" type="password" required /></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-crimson" style="flex:1;" type="submit">Unlock</button>
+          <button class="btn btn-sm" style="background:#334155;color:#fff;" type="button" onclick="adminModal.classList.add('hidden')">Cancel</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    const BTC_USD = 47256.02;
-    const KEY = "investsafe_gold_v9";
+    const BTC_USD = 47256.02, KEY = "investsafe_multitheme_v10";
     let db = JSON.parse(localStorage.getItem(KEY)) || {
-      users: [], txs: [], audits: [], adminHash: null, session: null,
-      refRate: 5, primaryCurr: "USD",
-      depositInfo: "Transfer only to the verified custody details issued by InvestSafe compliance, then enter your transaction hash/reference below for Admin approval.",
-      announcement: "Welcome to InvestSafe Gold Vault. All deposits and withdrawals are reviewed before settlement."
+      users: [], txs: [], audits: [], adminHash: null, session: null, refRate: 5, curr: "USD",
+      depInfo: "Transfer only to verified InvestSafe custody details, then submit your reference.",
+      ann: "Welcome to InvestSafe. Spin daily in Rewards!"
     };
-    let authMode = "login", histTab = "deposit", hideBal = false, pendingOtp = null, currentPage = "home";
+    let mode = "login", histTab = "deposit", hideBal = false, otp = null, view = "landing", wheelDeg = 0;
 
     const FEED = [
-      { name: "Chidi O.", act: "Withdrew", amt: "$1,420.00" },
-      { name: "Amina K.", act: "Earned", amt: "$285.00" },
-      { name: "Tunde B.", act: "Withdrew", amt: "$640.00" }
+      ["Chidi O.", "withdrew", "$1,420.00"],
+      ["Amina K.", "earned", "$285.00"],
+      ["Tunde B.", "withdrew", "$640.00"]
     ];
     let fIdx = 0;
     setInterval(() => {
-      const f = FEED[fIdx++ % FEED.length];
-      const el = document.getElementById("feedBar");
-      if (el) el.innerHTML = `<div class="feed-anim"><strong>${f.name}</strong> <span class="muted">${f.act}</span></div><span class="pill pill-gold feed-anim">${f.amt}</span>`;
-      const toast = document.getElementById("profitToast");
-      if (toast && db.session?.role === "user") {
-        toast.textContent = `🛡 ${f.name} ${f.act.toLowerCase()} ${f.amt}`;
-        toast.classList.remove("hidden");
-        setTimeout(() => toast.classList.add("hidden"), 2400);
+      const [n,a,v] = FEED[fIdx++ % FEED.length];
+      const lf = document.getElementById("landingFeed");
+      if (lf) lf.innerHTML = `<strong>${n}</strong> <span class="muted">${a}</span> <span style="color:#00f5a0;font-weight:700;">${v}</span>`;
+      if (db.session?.role === "user") {
+        const t = document.getElementById("toast");
+        t.textContent = `⚡ ${n} ${a} ${v}`; t.classList.remove("hidden");
+        setTimeout(() => t.classList.add("hidden"), 2300);
       }
-    }, 4200);
+    }, 4000);
 
-    function save() { localStorage.setItem(KEY, JSON.stringify(db)); }
-    function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h << 5) - h + s.charCodeAt(i); return String(h); }
-    function audit(msg) { db.audits.unshift(`${new Date().toLocaleTimeString()} — ${msg}`); save(); }
-    function curUser() { return db.users.find(u => u.email === db.session?.email); }
+    const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+    const hash = s => { let h=0; for(let i=0;i<s.length;i++) h=(h<<5)-h+s.charCodeAt(i); return String(h); };
+    const audit = m => { db.audits.unshift(`${new Date().toLocaleTimeString()} — ${m}`); save(); };
+    const curUser = () => db.users.find(u => u.email === db.session?.email);
 
-    let taps = 0, tapTimer = null;
+    let taps = 0, timer = null;
     function handleLoginTap() {
-      taps++; clearTimeout(tapTimer);
-      if (taps >= 3) { taps = 0; document.getElementById("adminGate").classList.remove("hidden"); return; }
-      tapTimer = setTimeout(() => { taps = 0; }, 450);
+      taps++; clearTimeout(timer);
+      if (taps >= 3) { taps = 0; admPass.value = ""; adminModal.classList.remove("hidden"); return; }
+      timer = setTimeout(() => { taps = 0; goAuth(); }, 450);
     }
+    function goAuth() { if (db.session) return; showView("auth"); }
 
-    document.getElementById("adminGateForm").addEventListener("submit", e => {
+    adminGate.addEventListener("submit", e => {
       e.preventDefault();
-      const h = hash(document.getElementById("adminPass").value);
+      const h = hash(admPass.value);
       if (!db.adminHash || db.adminHash === h) {
-        db.adminHash = h; db.session = { role: "admin" }; audit("Admin unlocked panel");
-        document.getElementById("adminGate").classList.add("hidden"); render("admin");
-      } else alert("Invalid passcode.");
+        db.adminHash = h; db.session = { role: "admin" }; audit("Admin unlocked");
+        adminModal.classList.add("hidden"); showView("admin");
+      } else alert("Wrong passcode.");
     });
 
-    function setAuthMode(m) {
-      authMode = m;
-      ["login","register","recover"].forEach(x => document.getElementById("authTab" + x[0].toUpperCase() + x.slice(1)).classList.toggle("active", x === m));
-      document.getElementById("nameField").classList.toggle("hidden", m !== "register");
-      document.getElementById("refField").classList.toggle("hidden", m !== "register");
-      document.getElementById("passField").classList.toggle("hidden", m === "recover");
-      document.getElementById("authSubmitBtn").textContent = m === "login" ? "Login" : m === "register" ? "Register & Verify Email" : "Recover Password";
+    function setMode(m) {
+      mode = m;
+      ["login","register","recover"].forEach(x => document.getElementById("t-"+x).classList.toggle("active", x===m));
+      fName.classList.toggle("hidden", m!=="register"); fRef.classList.toggle("hidden", m!=="register");
+      fPass.classList.toggle("hidden", m==="recover");
+      authSubmit.textContent = m==="login"?"Login":m==="register"?"Register & Verify":"Recover Password";
     }
 
-    document.getElementById("authForm").addEventListener("submit", e => {
+    authForm.addEventListener("submit", e => {
       e.preventDefault();
-      const email = document.getElementById("aEmail").value.trim().toLowerCase();
-      const name = document.getElementById("aName").value.trim() || email.split("@")[0];
-      const pass = document.getElementById("aPass").value;
-      if (authMode === "recover") {
-        const u = db.users.find(x => x.email === email);
-        if (!u) { alert("Account not found."); return; }
-        const np = prompt("Enter new password (min 4 chars):");
-        if (np && np.length >= 4) { u.passHash = hash(np); audit(`Password recovered for ${email}`); alert("Password updated."); setAuthMode("login"); }
+      const email = aEmail.value.trim().toLowerCase(), pass = aPass.value, name = aName.value.trim() || email.split("@")[0];
+      if (mode === "recover") {
+        const u = db.users.find(x=>x.email===email); if(!u){alert("Not found.");return;}
+        const np = prompt("New password (min 4):"); if(np && np.length>=4){u.passHash=hash(np);audit("Recovered "+email);setMode("login");}
         return;
       }
-      if (authMode === "register") {
-        if (db.users.some(x => x.email === email)) { alert("Email already registered."); return; }
-        pendingOtp = { code: String(Math.floor(100000 + Math.random()*900000)), name, email, passHash: hash(pass), ref: document.getElementById("aRef").value.trim() };
-        document.getElementById("otpHint").textContent = pendingOtp.code;
-        document.getElementById("verifyBox").classList.remove("hidden");
-        return;
+      if (mode === "register") {
+        if (db.users.some(x=>x.email===email)){alert("Exists.");return;}
+        otp = { code: String(Math.floor(100000+Math.random()*900000)), name, email, passHash: hash(pass), ref: aRef.value.trim() };
+        otpCode.textContent = otp.code; otpBox.classList.remove("hidden"); return;
       }
-      const u = db.users.find(x => x.email === email);
-      if (!u || u.passHash !== hash(pass)) { alert("Invalid credentials."); return; }
+      const u = db.users.find(x=>x.email===email);
+      if (!u || u.passHash !== hash(pass)) { alert("Invalid login."); return; }
       u.sessions.unshift(new Date().toLocaleString());
-      db.session = { role: "user", email }; audit(`User login: ${email}`); render("home");
+      db.session = { role:"user", email }; audit("Login "+email); showView("home");
     });
 
     function verifyOtp() {
-      if (!pendingOtp || document.getElementById("otpInput").value.trim() !== pendingOtp.code) { alert("Invalid code."); return; }
-      const u = {
-        name: pendingOtp.name, email: pendingOtp.email, passHash: pendingOtp.passHash,
-        usd: 20, cashback: 0, kyc: "Pending", refBy: pendingOtp.ref || null,
-        refCode: pendingOtp.name.slice(0,4).toUpperCase() + Math.floor(100+Math.random()*899),
-        sessions: [new Date().toLocaleString()]
-      };
-      db.users.push(u); db.session = { role: "user", email: u.email }; pendingOtp = null;
-      audit(`Verified registration (+$20 credit): ${u.email}`); render("home");
+      if (!otp || otpInput.value.trim() !== otp.code) { alert("Invalid code."); return; }
+      const u = { name:otp.name, email:otp.email, passHash:otp.passHash, usd:20, cashback:0, kyc:"Pending", refBy:otp.ref||null, refCode:otp.name.slice(0,4).toUpperCase()+Math.floor(100+Math.random()*899), lastSpin:"", sessions:[new Date().toLocaleString()] };
+      db.users.push(u); db.session = { role:"user", email:u.email }; otp=null; otpBox.classList.add("hidden");
+      audit("Registered "+u.email); showView("home");
     }
 
-    function signOut() { if (db.session?.email) audit(`Sign out: ${db.session.email}`); db.session = null; render("home"); }
-    function toggleEye() { hideBal = !hideBal; render(); }
-    function openPage(p) { if (db.session?.role === "admin") { render("admin"); return; } render(p); }
+    function signOut() { if(db.session?.email) audit("Sign out "+db.session.email); db.session=null; showView("landing"); }
 
-    function render(page) {
-      const s = db.session;
-      document.getElementById("landingSection").classList.toggle("hidden", !!s);
-      document.getElementById("appSection").classList.toggle("hidden", !s);
-      document.getElementById("bottomNav").classList.toggle("hidden", !s || s.role === "admin");
-      document.getElementById("logoutBtn").classList.toggle("hidden", !s);
-      if (!s) { document.getElementById("heroTitle").textContent = "Crypto Values, News & Wallet Access"; return; }
-
-      const active = s.role === "admin" ? "admin" : (page || currentPage || "home");
-      currentPage = active;
-      ["home","history","fund","rewards","profile","admin"].forEach(p => {
-        document.getElementById("page-" + p).classList.toggle("hidden", p !== active);
-        document.getElementById("nav-" + p)?.classList.toggle("active", p === active);
-      });
-
-      if (s.role === "admin") {
-        document.getElementById("heroTitle").textContent = "Admin Monitor";
-        document.getElementById("balDisplay").textContent = `${db.users.length} Accounts`;
-        document.getElementById("admDepInfo").value = db.depositInfo;
-        document.getElementById("admAnn").value = db.announcement;
-        document.getElementById("admRefRate").value = db.refRate;
-        document.getElementById("admCurr").value = db.primaryCurr;
-        document.getElementById("repUsers").textContent = db.users.length;
-        document.getElementById("repPending").textContent = db.txs.filter(t => t.status === "pending").length;
-        document.getElementById("admUserSelect").innerHTML = db.users.map(u => `<option value="${u.email}">${u.email} ($${u.usd.toFixed(2)})</option>`).join("");
-        document.getElementById("admTxList").innerHTML = db.txs.map(t => `
-          <div class="tx-item"><strong>${t.type.toUpperCase()}</strong> • ${t.email} • $${t.amount.toFixed(2)} • ${t.details} • <span class="pill pill-gold">${t.status}</span>
-          ${t.status==="pending" ? `<button class="btn btn-gold btn-sm" onclick="decideTx(${t.id},'approved')">Approve</button> <button class="btn btn-sec btn-sm" onclick="decideTx(${t.id},'rejected')">Reject</button>` : ""}</div>
-        `).join("") || `<p class="muted">No transactions.</p>`;
-        document.getElementById("admAuditList").innerHTML = db.audits.slice(0,20).map(a => `<div class="tx-item muted">${a}</div>`).join("");
-        return;
-      }
-
-      const u = curUser();
-      const sel = document.getElementById("currSelect");
-      if (sel && !sel.dataset.touched) { sel.value = db.primaryCurr; sel.dataset.touched = "1"; }
-      const curr = sel ? sel.value : "USD";
-      document.getElementById("heroTitle").textContent = `Hello, ${u.name}`;
-      document.getElementById("greetName").textContent = u.name;
-      document.getElementById("balDisplay").textContent = hideBal ? "••••••••" : (curr === "BTC" ? `₿${(u.usd / BTC_USD).toFixed(6)}` : `$${u.usd.toFixed(2)}`);
-      document.getElementById("cashbackDisplay").textContent = `Cashback $${u.cashback.toFixed(2)}`;
-      document.getElementById("kycBadge").textContent = `KYC: ${u.kyc}`;
-      document.getElementById("annDisplay").textContent = db.announcement;
-      document.getElementById("depInfoDisplay").textContent = db.depositInfo;
-      document.getElementById("refLinkOut").value = `${location.origin}${location.pathname}?ref=${u.refCode}`;
-      const refs = db.users.filter(x => x.refBy === u.refCode);
-      document.getElementById("refCountOut").textContent = refs.length;
-      const verifiedComm = db.txs.filter(t => t.status === "approved" && t.type === "deposit" && refs.some(r => r.email === t.email)).reduce((sum, t) => sum + t.amount * (db.refRate / 100), 0);
-      document.getElementById("refCommOut").textContent = `$${verifiedComm.toFixed(2)}`;
-      document.getElementById("profMeta").textContent = `${u.name} (${u.email}) • Code: ${u.refCode}`;
-      document.getElementById("sessionList").innerHTML = u.sessions.map(x => `<div class="tx-item muted">${x}</div>`).join("");
-
-      const myTxs = db.txs.filter(t => t.email === u.email && (histTab === "all" || t.type === histTab));
-      document.getElementById("historyList").innerHTML = myTxs.map(t => `
-        <div class="tx-item"><strong>${t.type.toUpperCase()}</strong> — $${t.amount.toFixed(2)}<br><span class="muted">${t.details} • ${t.status === "pending" ? "Pending until admin approval" : t.status}</span></div>
-      `).join("") || `<p class="muted">No records in this view.</p>`;
+    function showView(v) {
+      if (["home","history","fund","rewards","profile"].includes(v) && db.session?.role !== "user") return;
+      if (v === "admin" && db.session?.role !== "admin") return;
+      view = v;
+      document.body.className = "theme-" + v;
+      ["landing","auth","home","history","fund","rewards","profile","admin"].forEach(id => document.getElementById("view-"+id).classList.toggle("hidden", id!==v));
+      ["home","history","fund","rewards","profile"].forEach(id => document.getElementById("n-"+id)?.classList.toggle("active", id===v));
+      bottomNav.classList.toggle("hidden", db.session?.role !== "user");
+      loginTripleBtn.classList.toggle("hidden", !!db.session);
+      logoutBtn.classList.toggle("hidden", !db.session);
+      if (db.session?.role === "user") renderDashboard();
+      if (db.session?.role === "admin") renderAdmin();
     }
 
-    function setHistTab(t) { histTab = t; ["Dep","Wd","All"].forEach(k => document.getElementById("hTab"+k).classList.remove("active")); document.getElementById("hTab"+(t==="deposit"?"Dep":t==="withdrawal"?"Wd":"All")).classList.add("active"); render("history"); }
+    function renderDashboard() {
+      const u = curUser(); if (!u) return;
+      const c = currSel.value || db.curr;
+      uGreet.textContent = u.name;
+      kycPill.textContent = "KYC: " + u.kyc;
+      balOut.textContent = hideBal ? "••••••••" : (c==="BTC" ? `₿${(u.usd/BTC_USD).toFixed(6)}` : `$${u.usd.toFixed(2)}`);
+      cbOut.textContent = `Cashback $${u.cashback.toFixed(2)}`;
+      annOut.textContent = db.ann; depInfoOut.textContent = db.depInfo;
+      refLink.value = `${location.origin}${location.pathname}?ref=${u.refCode}`;
+      const refs = db.users.filter(x=>x.refBy===u.refCode);
+      refCount.textContent = refs.length;
+      const comm = db.txs.filter(t=>t.status==="approved"&&t.type==="deposit"&&refs.some(r=>r.email===t.email)).reduce((s,t)=>s+t.amount*(db.refRate/100),0);
+      refComm.textContent = `$${comm.toFixed(2)}`;
+      profInfo.textContent = `${u.name} (${u.email}) • Code: ${u.refCode}`;
+      sessList.innerHTML = u.sessions.map(s=>`<div class="tx-row muted">${s}</div>`).join("");
+      spinStatus.textContent = u.lastSpin === new Date().toDateString() ? "Spin claimed today! Come back tomorrow." : "Ready for today's spin!";
 
-    document.getElementById("depositForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const u = curUser(); const amt = Number(document.getElementById("depAmt").value);
-      const details = `${document.getElementById("depMethod").value}: ${document.getElementById("depDetails").value.trim()}`;
-      db.txs.unshift({ id: Date.now(), email: u.email, type: "deposit", amount: amt, details, status: "pending" });
-      audit(`Deposit submitted by ${u.email} ($${amt})`); e.target.reset(); render("history");
-    });
-
-    document.getElementById("withdrawForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const u = curUser(); const amt = Number(document.getElementById("wdAmt").value);
-      if (amt > u.usd) { alert("Insufficient USD balance."); return; }
-      db.txs.unshift({ id: Date.now(), email: u.email, type: "withdrawal", amount: amt, details: document.getElementById("wdDetails").value.trim(), status: "pending" });
-      audit(`Withdrawal submitted by ${u.email} ($${amt})`); e.target.reset(); render("history");
-    });
-
-    function decideTx(id, status) {
-      const t = db.txs.find(x => x.id === id); if (!t || t.status !== "pending") return;
-      t.status = status;
-      const u = db.users.find(x => x.email === t.email);
-      if (status === "approved" && u) {
-        if (t.type === "deposit") {
-          u.usd += t.amount;
-          const owner = db.users.find(r => r.refCode === u.refBy);
-          if (owner) { const comm = t.amount * (db.refRate / 100); owner.usd += comm; owner.cashback += comm; }
-        } else u.usd = Math.max(0, u.usd - t.amount);
-      }
-      audit(`Admin ${status} ${t.type} $${t.amount} for ${t.email}`); render("admin");
+      const list = db.txs.filter(t=>t.email===u.email && (histTab==="all"||t.type===histTab));
+      histList.innerHTML = list.map(t=>`<div class="tx-row"><strong>${t.type.toUpperCase()}</strong> — $${t.amount.toFixed(2)}<br><span class="muted">${t.details} • ${t.status==="pending"?"Pending until admin approval":t.status}</span></div>`).join("") || `<p class="muted">No items.</p>`;
     }
 
-    function adjustBalance() {
-      const email = document.getElementById("admUserSelect").value;
-      const amt = Number(document.getElementById("admAdjAmt").value) || 0;
-      const u = db.users.find(x => x.email === email); if (!u) return;
-      u.usd = Math.max(0, u.usd + amt);
-      audit(`Admin adjusted ${email} balance by $${amt}`); render("admin");
+    function setHist(t) { histTab=t; ["deposit","withdrawal","all"].forEach(k=>document.getElementById("h-"+k).classList.toggle("active",k===t)); renderDashboard(); }
+
+    depForm.addEventListener("submit", e => { e.preventDefault(); const u=curUser(); db.txs.unshift({id:Date.now(),email:u.email,type:"deposit",amount:Number(depAmt.value),details:`${depMethod.value}: ${depDetails.value}`,status:"pending"}); audit("Deposit "+u.email); e.target.reset(); showView("history"); });
+    wdForm.addEventListener("submit", e => { e.preventDefault(); const u=curUser(); const a=Number(wdAmt.value); if(a>u.usd){alert("Insufficient balance.");return;} db.txs.unshift({id:Date.now(),email:u.email,type:"withdrawal",amount:a,details:wdDetails.value,status:"pending"}); audit("Withdraw "+u.email); e.target.reset(); showView("history"); });
+
+    function spinWheel() {
+      const u = curUser(), today = new Date().toDateString();
+      if (u.lastSpin === today) { alert("Already spun today."); return; }
+      const prizes = [1, 2, 5, 10, 15, 25], win = prizes[Math.floor(Math.random()*prizes.length)];
+      wheelDeg += 1440 + Math.floor(Math.random()*360);
+      wheel.style.transform = `rotate(${wheelDeg}deg)`;
+      spinBtn.disabled = true;
+      setTimeout(() => {
+        u.usd += win; u.cashback += win; u.lastSpin = today;
+        audit(`Spin +$${win} for ${u.email}`); renderDashboard();
+        spinStatus.textContent = `🎉 Won $${win} bonus!`; spinBtn.disabled = false;
+      }, 4050);
     }
 
-    function saveAdmSettings() {
-      db.depositInfo = document.getElementById("admDepInfo").value.trim();
-      db.announcement = document.getElementById("admAnn").value.trim();
-      db.refRate = Math.max(0, Number(document.getElementById("admRefRate").value) || 0);
-      db.primaryCurr = document.getElementById("admCurr").value;
-      const sel = document.getElementById("currSelect");
-      if (sel) { sel.value = db.primaryCurr; delete sel.dataset.touched; }
-      audit("Admin updated settings"); render("admin"); alert("Settings saved.");
-    }
+    function saveKyc() { const u=curUser(); if(!kycRef.value.trim())return; u.kyc="Submitted ("+kycRef.value.trim()+")"; audit("KYC "+u.email); renderDashboard(); }
 
-    function submitKyc() {
-      const u = curUser(); const ref = document.getElementById("kycInput").value.trim();
-      if (!ref) return; u.kyc = `Submitted (${ref})`; audit(`KYC submitted by ${u.email}`); render("profile");
+    function renderAdmin() {
+      admDep.value=db.depInfo; admAnn.value=db.ann; admRate.value=db.refRate; admCurr.value=db.curr;
+      admUser.innerHTML = db.users.map(u=>`<option value="${u.email}">${u.email} ($${u.usd.toFixed(2)})</option>`).join("");
+      admTx.innerHTML = db.txs.map(t=>`<div class="tx-row">${t.type.toUpperCase()} • ${t.email} • $${t.amount} • <span class="pill" style="background:rgba(251,191,36,0.2);color:#fde68a;">${t.status}</span> ${t.status==="pending"?`<button class="btn btn-emerald btn-sm" onclick="decide(${t.id},'approved')">Approve</button> <button class="btn btn-crimson btn-sm" onclick="decide(${t.id},'rejected')">Reject</button>`:""}</div>`).join("") || `<p class="muted">No requests.</p>`;
+      admAudit.innerHTML = db.audits.slice(0,20).map(a=>`<div class="tx-row muted">${a}</div>`).join("");
     }
-    function copyRef() { const el = document.getElementById("refLinkOut"); el.select(); navigator.clipboard?.writeText(el.value); alert("Copied."); }
+    function decide(id,st){const t=db.txs.find(x=>x.id===id);if(!t||t.status!=="pending")return;t.status=st;const u=db.users.find(x=>x.email===t.email);if(st==="approved"&&u){if(t.type==="deposit"){u.usd+=t.amount;const o=db.users.find(r=>r.refCode===u.refBy);if(o){const c=t.amount*(db.refRate/100);o.usd+=c;o.cashback+=c;}}else u.usd=Math.max(0,u.usd-t.amount);}audit(`Admin ${st} ${t.email}`);renderAdmin();}
+    function adjBal(){const u=db.users.find(x=>x.email===admUser.value);if(!u)return;u.usd=Math.max(0,u.usd+(Number(admAdj.value)||0));audit("Adj "+u.email);renderAdmin();}
+    function saveAdmin(){db.depInfo=admDep.value;db.ann=admAnn.value;db.refRate=Number(admRate.value)||0;db.curr=admCurr.value;audit("Settings saved");renderAdmin();alert("Saved.");}
 
-    render(db.session?.role === "admin" ? "admin" : "home");
+    showView(db.session?.role === "admin" ? "admin" : db.session?.role === "user" ? "home" : "landing");
   </script>
 </body>
 </html>
