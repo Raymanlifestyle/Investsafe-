@@ -3,642 +3,241 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InvestSafe Crypto — Next-Gen Portfolio & Rewards</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>InvestSafe — Crypto Trading & Admin Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #050816;
-      --bg-2: #0b1120;
-      --card: rgba(15, 23, 42, 0.85);
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --neon-green: #00f5a0;
-      --neon-cyan: #00d9f5;
-      --neon-purple: #8b5cf6;
-      --neon-gold: #fbbf24;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(0, 245, 160, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.16), transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(0, 217, 245, 0.10), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, h4, .logo, .font-display { font-family: 'Space Grotesk', sans-serif; }
-    a { color: inherit; text-decoration: none; }
-
-    /* Ticker */
-    .ticker-wrap {
-      background: rgba(0, 245, 160, 0.08);
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 8px 0;
-      font-size: 0.82rem;
-    }
-    .ticker {
-      display: inline-block;
-      animation: marquee 28s linear infinite;
-      padding-left: 100%;
-    }
-    .ticker span { margin-right: 36px; font-weight: 500; }
-    .up { color: var(--neon-green); }
-    .down { color: #f87171; }
-    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 40;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 5%;
-      background: rgba(5, 8, 22, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap; gap: 10px;
-    }
-    .logo {
-      font-size: 1.35rem; font-weight: 700;
-      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
-      cursor: pointer; border: none; transition: transform 0.15s ease, opacity 0.2s;
-      font-family: 'Inter', sans-serif;
-    }
-    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
-      color: #030712;
-    }
-    .btn-purple {
-      background: linear-gradient(135deg, #a855f7, #6366f1);
-      color: #fff;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #111827;
-    }
-    .btn-outline {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
-
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      backdrop-filter: blur(10px);
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-      background: rgba(0, 245, 160, 0.12); color: var(--neon-green); border: 1px solid rgba(0,245,160,0.25);
-    }
-    .hidden { display: none !important; }
-
-    /* Home Page */
-    .hero { text-align: center; padding: 48px 12px 32px; }
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
-      line-height: 1.12; margin: 16px 0;
-      background: linear-gradient(90deg, #fff, var(--neon-green), var(--neon-cyan));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p { color: var(--muted); max-width: 660px; margin: 0 auto 26px; font-size: 1.05rem; }
-    .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 24px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 20px; }
-    .section-title { font-size: 1.5rem; margin: 40px 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-
-    .news-tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--neon-cyan); font-weight: 700; margin-bottom: 6px; display: inline-block; }
-    .news-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .news-card p { color: var(--muted); font-size: 0.9rem; }
-
-    /* Animated Testimonial Carousel */
-    .testimonial-box {
-      position: relative; overflow: hidden; min-height: 120px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      background: linear-gradient(135deg, rgba(139,92,246,0.16), rgba(0,217,245,0.10));
-      border: 1px solid rgba(139,92,246,0.35);
-    }
-    .testi-slide { animation: fadeSlide 0.55s ease; width: 100%; }
-    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .testi-amount { color: var(--neon-green); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.25rem; }
-
-    /* Login Screen */
-    .auth-box { max-width: 440px; margin: 44px auto; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; }
-    input, select {
-      width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #070d1f; color: var(--text); font-size: 0.95rem;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--neon-cyan); }
-
-    /* Dashboard */
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-    .stat-card h4 { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-card .val { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; margin-top: 6px; }
-    .action-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-
-    /* Spin Wheel */
-    .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-    .wheel {
-      width: 190px; height: 190px; border-radius: 50%;
-      border: 5px solid var(--neon-gold);
-      background: conic-gradient(
-        #10b981 0deg 60deg, #6366f1 60deg 120deg, #f59e0b 120deg 180deg,
-        #06b6d4 180deg 240deg, #ec4899 240deg 300deg, #8b5cf6 300deg 360deg
-      );
-      position: relative;
-      transition: transform 3.8s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 0 28px rgba(251, 191, 36, 0.25);
-    }
-    .wheel::after {
-      content: "SPIN"; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
-      width: 54px; height: 54px; border-radius: 50%; background: #050816;
-      border: 2px solid var(--neon-gold); display: flex; align-items: center; justify-content: center; font-size: 0.78rem;
-    }
-    .pointer {
-      width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent;
-      border-top: 18px solid var(--neon-gold); margin-bottom: -10px; z-index: 2;
-    }
-
-    /* Plans */
-    .plan-card { border: 1px solid var(--border); transition: border-color 0.2s, transform 0.2s; }
-    .plan-card:hover { border-color: var(--neon-green); transform: translateY(-3px); }
-    .plan-roi { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 700; color: var(--neon-green); margin: 8px 0; }
-
-    /* Live Chat */
-    .chat-box { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; padding-right: 4px; }
-    .chat-msg { background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; }
-    .chat-msg strong { color: var(--neon-cyan); }
-    .chat-input { display: flex; gap: 8px; }
-
-    /* Modals */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60;
-    }
-    .modal { width: 100%; max-width: 420px; }
-
-    /* Social Bar / Footer */
-    .social-bar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 32px; }
-    .social-btn {
-      padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
-      display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.9);
-    }
-    .social-btn.tg { border-color: #26a5e4; color: #38bdf8; }
-    .social-btn.wa { border-color: #25d366; color: #4ade80; }
-    .social-btn.em { border-color: #a855f7; color: #c084fc; }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); }
-    .note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+    :root { --bg:#050816; --card:rgba(15,23,42,0.92); --border:rgba(148,163,184,0.18); --text:#f8fafc; --muted:#94a3b8; --green:#00f5a0; --cyan:#00d9f5; --red:#ef4444; --gold:#fbbf24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',sans-serif; background:radial-gradient(circle at 15% 15%,rgba(0,245,160,0.12),transparent 35%),var(--bg); color:var(--text); min-height:100vh; }
+    h1,h2,h3,.logo { font-family:'Space Grotesk',sans-serif; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:14px 5%; background:rgba(5,8,22,0.9); border-bottom:1px solid var(--border); flex-wrap:wrap; gap:10px; }
+    .logo { font-size:1.3rem; font-weight:700; color:var(--green); }
+    .container { max-width:1100px; margin:0 auto; padding:24px 16px 60px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin-bottom:18px; }
+    .btn { padding:9px 16px; border-radius:8px; font-weight:600; cursor:pointer; border:none; font-size:0.9rem; }
+    .btn-green { background:linear-gradient(135deg,var(--green),var(--cyan)); color:#030712; }
+    .btn-red { background:var(--red); color:#fff; }
+    .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .btn-gold { background:var(--gold); color:#111827; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+    input,select { width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); background:#070d1f; color:var(--text); margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    th,td { text-align:left; padding:10px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.8rem; }
+    .hidden { display:none !important; }
+    .badge { padding:3px 9px; border-radius:99px; font-size:0.75rem; font-weight:700; background:rgba(0,245,160,0.12); color:var(--green); }
+    .val { font-family:'Space Grotesk',sans-serif; font-size:1.6rem; font-weight:700; color:var(--green); }
+    .price-box { font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:700; color:var(--cyan); margin:10px 0; }
+    .note { font-size:0.8rem; color:var(--muted); margin-top:8px; }
   </style>
 </head>
 <body>
-
-  <!-- LIVE CRYPTO TICKER -->
-  <div class="ticker-wrap">
-    <div class="ticker">
-      <span>BTC $98,420 <b class="up">+3.4%</b></span>
-      <span>ETH $3,680 <b class="up">+2.8%</b></span>
-      <span>SOL $218.50 <b class="up">+5.1%</b></span>
-      <span>BNB $692.10 <b class="down">-0.6%</b></span>
-      <span>XRP $2.42 <b class="up">+4.2%</b></span>
-      <span>🎁 New Investors Get a <b class="up">$20 Welcome Bonus</b> + Daily Spin!</span>
-    </div>
-  </div>
-
-  <!-- HEADER -->
   <header>
-    <a href="#" class="logo" onclick="showView('home')">◆ InvestSafe Crypto</a>
-    <div class="nav-actions">
-      <button class="btn btn-outline" id="btnHome" onclick="showView('home')">Home</button>
-      <button class="btn btn-primary" id="btnLoginNav" onclick="showView('auth')">Login / Claim $20</button>
-      <button class="btn btn-outline hidden" id="btnDashNav" onclick="showView('dashboard')">Dashboard</button>
-      <button class="btn btn-outline hidden" id="btnLogout" onclick="logout()">Sign Out</button>
+    <div class="logo">◆ InvestSafe Trading</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="show('home')">Home</button>
+      <button class="btn btn-green" id="navLogin" onclick="show('auth')">Login / Sign Up</button>
+      <button class="btn btn-outline hidden" id="navLogout" onclick="logout()">Sign Out</button>
     </div>
   </header>
 
   <main class="container">
-
-    <!-- 1. HOME PAGE (NEWS, UPDATES & TESTIMONIES BEFORE LOGIN) -->
-    <section id="homeView">
-      <div class="hero">
-        <span class="badge">✨ Claim $20 Welcome Bonus on Sign Up</span>
-        <h1>Trade, Stake &amp; Grow Your Crypto Portfolio Safely</h1>
-        <p>Explore live crypto news, transparent investment cycles, daily spin rewards, referral bonuses, and real-time community chat—all inside one sleek dashboard.</p>
-        <div class="hero-cta">
-          <button class="btn btn-primary" onclick="showView('auth')">Get Started — Claim $20</button>
-          <button class="btn btn-purple" onclick="scrollToId('homeNews')">Latest Crypto News</button>
-        </div>
+    <!-- HOMEPAGE -->
+    <section id="home">
+      <div class="card" style="text-align:center; padding:44px 18px;">
+        <span class="badge">$20 Demo Welcome Bonus</span>
+        <h1 style="font-size:2.3rem; margin:14px 0;">Investor Trading Platform &amp; Admin Monitor</h1>
+        <p style="color:var(--muted); max-width:600px; margin:0 auto 22px;">Place simulated Call/Put crypto trades, request deposits or withdrawals, and switch to the Admin Panel to monitor and approve investor activity in the same browser.</p>
+        <button class="btn btn-green" onclick="show('auth')">Get Started / Login</button>
       </div>
-
-      <!-- Animated People's Testimony of Withdrawal -->
-      <div class="section-title">
-        <h2>Verified Community Withdrawals</h2>
-        <span class="badge">● Live Feed</span>
-      </div>
-      <div class="card testimonial-box" id="testiBox"></div>
-
-      <!-- Crypto News & Updates -->
-      <div class="section-title" id="homeNews">
-        <h2>Crypto News &amp; Market Updates</h2>
-        <span style="font-size:0.85rem; color:var(--muted);">Updated Daily</span>
-      </div>
-      <div class="grid-3">
-        <article class="card news-card">
-          <span class="news-tag">Market Alert</span>
-          <h3>Bitcoin Institutional Inflows Hit Record High</h3>
-          <p>Spot ETF demand and corporate treasury adoption continue driving strong liquidity across major exchanges.</p>
-        </article>
-        <article class="card news-card">
-          <span class="news-tag">Ecosystem</span>
-          <h3>Ethereum Layer-2 Fees Drop to Historic Lows</h3>
-          <p>Upgrades across scaling networks make DeFi staking, swaps, and stablecoin transfers faster and cheaper.</p>
-        </article>
-        <article class="card news-card">
-          <span class="news-tag">Platform Update</span>
-          <h3>InvestSafe Launches Daily Spin &amp; Referral Rewards</h3>
-          <p>New members automatically receive a $20 welcome bonus, daily spin chances, and instant referral tracking.</p>
-        </article>
+      <div class="grid-2">
+        <div class="card"><h3>Investor Demo</h3><p class="note">Register any email &amp; password to receive a $20 welcome bonus, trade BTC/USD, spin daily, and request withdrawals.</p></div>
+        <div class="card"><h3>Admin Demo Login</h3><p class="note">Sign in with <strong>admin@investsafe.com</strong> / <strong>admin123</strong> to view all investors, approve/reject transactions, and inspect activity logs.</p></div>
       </div>
     </section>
 
-    <!-- 2. LOGIN / SIGN-UP PAGE WITH PASSWORD -->
-    <section id="authView" class="hidden">
-      <div class="card auth-box">
-        <span class="badge" style="margin-bottom:10px;">🎁 $20 Welcome Bonus Included</span>
-        <h2 id="authHeading" style="font-size:1.6rem; margin-bottom:6px;">Investor Login</h2>
-        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:18px;">Sign in with your email and password to unlock your InvestSafe dashboard.</p>
+    <!-- AUTH -->
+    <section id="auth" class="hidden">
+      <div class="card" style="max-width:420px; margin:30px auto;">
+        <h2 style="margin-bottom:8px;">Sign In / Register</h2>
+        <p class="note" style="margin-bottom:14px;">Admin: admin@investsafe.com / admin123</p>
         <form id="authForm">
-          <div class="field">
-            <label for="authName">Full Name</label>
-            <input type="text" id="authName" placeholder="e.g. Rayman Okafor" required />
-          </div>
-          <div class="field">
-            <label for="authEmail">Email Address</label>
-            <input type="email" id="authEmail" placeholder="you@example.com" required />
-          </div>
-          <div class="field">
-            <label for="authPass">Password</label>
-            <input type="password" id="authPass" placeholder="Create or enter password" minlength="4" required />
-          </div>
-          <div class="field">
-            <label for="authRef">Referral Code (Optional)</label>
-            <input type="text" id="authRef" placeholder="e.g. SAFE20" />
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Enter Dashboard &amp; Claim $20</button>
+          <input type="text" id="aName" placeholder="Full Name (for new investors)" />
+          <input type="email" id="aEmail" placeholder="Email Address" required />
+          <input type="password" id="aPass" placeholder="Password" required />
+          <button type="submit" class="btn btn-green" style="width:100%;">Continue</button>
         </form>
-        <p class="note">Demo mode: Account data is stored locally in your browser. Do not use a real banking password.</p>
       </div>
     </section>
 
-    <!-- 3. CAPTIVATING CRYPTO DASHBOARD -->
-    <section id="dashboardView" class="hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
-        <div>
-          <h2 style="font-size:1.7rem;">Welcome, <span id="dashUser" style="color:var(--neon-green);">Investor</span></h2>
-          <p style="color:var(--muted); font-size:0.9rem;">Your $20 Welcome Bonus is active in your total balance.</p>
-        </div>
-        <span class="badge">● Account Verified (Demo)</span>
+    <!-- INVESTOR DASHBOARD -->
+    <section id="investor" class="hidden">
+      <div class="grid-3">
+        <div class="card"><div class="note">Investor</div><h3 id="iName">—</h3></div>
+        <div class="card"><div class="note">Balance</div><div class="val" id="iBal">$0.00</div></div>
+        <div class="card"><div class="note">Open Trades</div><div class="val" id="iTrades" style="color:var(--cyan);">0</div></div>
       </div>
-
-      <!-- Balance Cards -->
-      <div class="stats-grid">
-        <div class="card stat-card" style="border-color: rgba(0,245,160,0.35);">
-          <h4>Total Portfolio Balance</h4>
-          <div class="val" id="dashBalance" style="color:var(--neon-green);">$20.00</div>
-        </div>
-        <div class="card stat-card">
-          <h4>Welcome &amp; Spin Bonuses</h4>
-          <div class="val" id="dashBonus" style="color:var(--neon-gold);">$20.00</div>
-        </div>
-        <div class="card stat-card">
-          <h4>Active Referral Bonus</h4>
-          <div class="val" id="dashRefBonus" style="color:var(--neon-cyan);">$0.00</div>
-        </div>
-        <div class="card stat-card">
-          <h4>Active Cycle Investments</h4>
-          <div class="val" id="dashInvested" style="color:#c084fc;">$0.00</div>
-        </div>
-      </div>
-
-      <!-- Deposit & Withdrawal -->
-      <div class="action-bar">
-        <button class="btn btn-primary" onclick="openModal('deposit')">+ Deposit Funds</button>
-        <button class="btn btn-outline" onclick="openModal('withdraw')">↗ Withdraw Funds</button>
-        <button class="btn btn-gold" onclick="scrollToId('spinSection')">🎡 Daily Spin</button>
-        <button class="btn btn-purple" onclick="scrollToId('chatSection')">💬 Live Chat &amp; News</button>
-      </div>
-
-      <!-- Chart + Daily Spin -->
       <div class="grid-2">
         <div class="card">
-          <h3 style="margin-bottom:12px;">Portfolio Breakdown</h3>
-          <div style="max-width:260px; margin:0 auto;">
-            <canvas id="portfolioChart"></canvas>
+          <h3>Simulated Trade Desk</h3>
+          <select id="tAsset"><option>BTC/USD</option><option>ETH/USD</option><option>SOL/USD</option></select>
+          <div class="price-box" id="livePrice">$98,420.00</div>
+          <input type="number" id="tStake" value="10" min="1" placeholder="Stake ($)" />
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-green" style="flex:1;" onclick="placeTrade('CALL')">▲ CALL (Up)</button>
+            <button class="btn btn-red" style="flex:1;" onclick="placeTrade('PUT')">▼ PUT (Down)</button>
           </div>
-        </div>
-
-        <div class="card" id="spinSection">
-          <h3 style="margin-bottom:6px;">Daily Lucky Spin</h3>
-          <p style="color:var(--muted); font-size:0.88rem; margin-bottom:12px;">Spin once daily to win instant bonus rewards ($1 – $15).</p>
-          <div class="wheel-wrap">
-            <div class="pointer"></div>
-            <div class="wheel" id="spinWheel"></div>
-            <button class="btn btn-gold" id="spinBtn" onclick="spinNow()">Spin Now</button>
-            <div id="spinResult" style="font-size:0.9rem; color:var(--neon-green); min-height:22px;"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Investment Cycles & Plans -->
-      <div class="section-title"><h2>Investment Cycles &amp; Plans</h2></div>
-      <div class="grid-3">
-        <div class="card plan-card">
-          <span class="badge">Starter Cycle</span>
-          <div class="plan-roi">8% ROI</div>
-          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">Duration: 7 Days • Min: $20</p>
-          <button class="btn btn-primary" style="width:100%;" onclick="joinPlan('Starter Cycle', 20)">Activate $20 Plan</button>
-        </div>
-        <div class="card plan-card">
-          <span class="badge" style="color:var(--neon-cyan); border-color:rgba(0,217,245,0.3);">Pro Cycle</span>
-          <div class="plan-roi" style="color:var(--neon-cyan);">18% ROI</div>
-          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">Duration: 14 Days • Min: $100</p>
-          <button class="btn btn-purple" style="width:100%;" onclick="joinPlan('Pro Cycle', 100)">Activate $100 Plan</button>
-        </div>
-        <div class="card plan-card">
-          <span class="badge" style="color:var(--neon-gold); border-color:rgba(251,191,36,0.35);">VIP Cycle</span>
-          <div class="plan-roi" style="color:var(--neon-gold);">35% ROI</div>
-          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">Duration: 30 Days • Min: $500</p>
-          <button class="btn btn-gold" style="width:100%;" onclick="joinPlan('VIP Cycle', 500)">Activate $500 Plan</button>
-        </div>
-      </div>
-
-      <!-- Referral Bonus Card -->
-      <div class="card" style="margin-top:20px;">
-        <h3>Referral Bonus Program</h3>
-        <p style="color:var(--muted); font-size:0.9rem; margin:6px 0 12px;">Share your unique link and earn <strong>$5 demo bonus</strong> per invited friend.</p>
-        <div class="chat-input">
-          <input type="text" id="refLinkInput" readonly value="https://raymanlifestyle.github.io/Investsafe/?ref=INV" />
-          <button class="btn btn-primary" onclick="copyRef()">Copy Link</button>
-        </div>
-      </div>
-
-      <!-- Animated Testimonials inside Dashboard too -->
-      <div class="section-title"><h2>Live Withdrawal Testimonies</h2></div>
-      <div class="card testimonial-box" id="testiBoxDash"></div>
-
-      <!-- Live Chat & Crypto News -->
-      <div class="grid-2" id="chatSection">
-        <div class="card">
-          <h3 style="margin-bottom:12px;">Live Community Crypto Chat</h3>
-          <div class="chat-box" id="chatBox"></div>
-          <form class="chat-input" id="chatForm">
-            <input type="text" id="chatInput" placeholder="Write a message..." required />
-            <button type="submit" class="btn btn-primary">Send</button>
-          </form>
+          <p class="note" id="tradeStatus">Each trade settles in 5 seconds (80% simulated payout).</p>
         </div>
         <div class="card">
-          <h3 style="margin-bottom:12px;">Live Crypto News Feed</h3>
-          <div class="chat-box">
-            <div class="chat-msg"><strong>BTC Update:</strong> Strong buyer support holds above key weekly moving averages.</div>
-            <div class="chat-msg"><strong>DeFi Alert:</strong> Stablecoin liquidity on major L2s grows by 14% this month.</div>
-            <div class="chat-msg"><strong>Security Tip:</strong> Always enable 2FA and never share your private seed phrase.</div>
-            <div class="chat-msg"><strong>Bonus Event:</strong> Daily Spin rewards are boosted every weekend!</div>
+          <h3>Wallet &amp; Daily Spin</h3>
+          <input type="number" id="wAmt" value="50" min="5" placeholder="Amount ($)" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn btn-green" onclick="reqTx('deposit')">Request Deposit</button>
+            <button class="btn btn-outline" onclick="reqTx('withdrawal')">Request Withdrawal</button>
           </div>
+          <button class="btn btn-gold" onclick="dailySpin()">🎡 Daily Spin ($1–$10 Bonus)</button>
+          <p class="note" id="spinMsg"></p>
         </div>
       </div>
     </section>
 
-    <!-- TELEGRAM, WHATSAPP & EMAIL LINKS -->
-    <div class="social-bar">
-      <a class="social-btn tg" href="https://t.me/InvestSafeCrypto" target="_blank" rel="noopener">✈ Join Telegram</a>
-      <a class="social-btn wa" href="https://wa.me/2348000000000" target="_blank" rel="noopener">💬 WhatsApp Support</a>
-      <a class="social-btn em" href="mailto:support@investsafe.example">✉ Email Support</a>
-    </div>
-
-    <footer>
-      &copy; 2026 InvestSafe Crypto. Prototype demo—all balances, deposits, withdrawals, and chats are simulated locally in your browser.
-    </footer>
+    <!-- ADMIN PANEL -->
+    <section id="admin" class="hidden">
+      <h2 style="margin-bottom:14px; color:var(--gold);">Admin Monitoring Panel</h2>
+      <div class="card" style="overflow-x:auto;">
+        <h3>Pending Deposit &amp; Withdrawal Requests</h3>
+        <table>
+          <thead><tr><th>Investor</th><th>Type</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="adminTxBody"></tbody>
+        </table>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <h3>Registered Investors</h3>
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Balance</th></tr></thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <h3>Activity Log</h3>
+        <table>
+          <thead><tr><th>Time</th><th>User</th><th>Action</th></tr></thead>
+          <tbody id="adminLogBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
-  <!-- DEPOSIT / WITHDRAW MODAL -->
-  <div class="modal-bg hidden" id="txModal">
-    <div class="card modal">
-      <h3 id="modalTitle" style="margin-bottom:8px;">Deposit Funds</h3>
-      <p style="color:var(--muted); font-size:0.86rem; margin-bottom:14px;">Enter amount (USD) for this demo transaction.</p>
-      <div class="field">
-        <label for="txAmount">Amount ($)</label>
-        <input type="number" id="txAmount" min="5" value="100" />
-      </div>
-      <div class="field">
-        <label for="txMethod">Method</label>
-        <select id="txMethod">
-          <option value="USDT (TRC20)">USDT (TRC20)</option>
-          <option value="Bitcoin (BTC)">Bitcoin (BTC)</option>
-          <option value="Bank Transfer">Bank Transfer</option>
-        </select>
-      </div>
-      <div style="display:flex; gap:10px;">
-        <button class="btn btn-primary" style="flex:1;" onclick="submitTx()">Confirm</button>
-        <button class="btn btn-outline" style="flex:1;" onclick="closeModal()">Cancel</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const testimonies = [
-      { name: "Chidi E. • Lagos", amount: "$480 Withdrawn", text: "Fast payout via USDT! The Pro Cycle hit its target right on time." },
-      { name: "Amina K. • Abuja", amount: "$1,250 Withdrawn", text: "Started with the $20 welcome bonus and scaled into the VIP Cycle. Smooth experience!" },
-      { name: "Daniel O. • London", amount: "$310 Withdrawn", text: "Won $10 on the daily spin and withdrew my cycle profit in minutes." }
-    ];
-    let testiIdx = 0;
+    const DB_KEY = "investsafe_admin_demo";
+    let db = JSON.parse(localStorage.getItem(DB_KEY)) || { users:[], txs:[], logs:[] };
+    let current = null;
+    let price = 98420;
 
-    function renderTestimony() {
-      const t = testimonies[testiIdx];
-      const html = `<div class="testi-slide"><div class="testi-amount">${t.amount}</div><p style="margin:6px 0;">"${t.text}"</p><small style="color:var(--muted);">— ${t.name} (Verified Demo Testimony)</small></div>`;
-      const b1 = document.getElementById("testiBox");
-      const b2 = document.getElementById("testiBoxDash");
-      if (b1) b1.innerHTML = html;
-      if (b2) b2.innerHTML = html;
-      testiIdx = (testiIdx + 1) % testimonies.length;
-    }
-    renderTestimony();
-    setInterval(renderTestimony, 4500);
+    setInterval(() => {
+      price = Math.max(100, price + (Math.random() - 0.49) * 140);
+      const el = document.getElementById("livePrice");
+      if (el) el.textContent = "$" + price.toLocaleString(undefined, { minimumFractionDigits:2, maximumFractionDigits:2 });
+    }, 1200);
 
-    let state = JSON.parse(localStorage.getItem("investsafe_v3")) || {
-      user: null,
-      balance: 20,
-      bonus: 20,
-      refBonus: 0,
-      invested: 0,
-      lastSpinDate: "",
-      chats: [
-        { author: "Tunde", text: "Just activated the 14-day Pro Cycle!" },
-        { author: "Ngozi", text: "BTC holding strong today 🚀" }
-      ]
-    };
-    let txType = "deposit";
-    let chart = null;
-
-    function save() { localStorage.setItem("investsafe_v3", JSON.stringify(state)); }
-    function scrollToId(id) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
-
-    function showView(view) {
-      document.getElementById("homeView").classList.toggle("hidden", view !== "home");
-      document.getElementById("authView").classList.toggle("hidden", view !== "auth");
-      document.getElementById("dashboardView").classList.toggle("hidden", view !== "dashboard");
-      const loggedIn = !!state.user;
-      document.getElementById("btnLoginNav").classList.toggle("hidden", loggedIn);
-      document.getElementById("btnDashNav").classList.toggle("hidden", !loggedIn);
-      document.getElementById("btnLogout").classList.toggle("hidden", !loggedIn);
-      if (view === "dashboard" && loggedIn) updateDashboard();
+    function save() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+    function log(user, action) { db.logs.unshift({ time: new Date().toLocaleTimeString(), user, action }); save(); }
+    function show(id) {
+      ["home","auth","investor","admin"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
+      document.getElementById("navLogin").classList.toggle("hidden", !!current);
+      document.getElementById("navLogout").classList.toggle("hidden", !current);
+      if (id === "investor" && current) renderInvestor();
+      if (id === "admin") renderAdmin();
     }
 
-    document.getElementById("authForm").addEventListener("submit", (e) => {
+    document.getElementById("authForm").addEventListener("submit", e => {
       e.preventDefault();
-      const name = document.getElementById("authName").value.trim();
-      const email = document.getElementById("authEmail").value.trim();
-      const ref = document.getElementById("authRef").value.trim();
-      if (!state.user) {
-        state.balance = 20;
-        state.bonus = 20;
-        if (ref) { state.refBonus += 5; state.balance += 5; }
+      const email = document.getElementById("aEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("aPass").value;
+      const name = document.getElementById("aName").value.trim() || email.split("@")[0];
+      if (email === "admin@investsafe.com" && pass === "admin123") {
+        current = { role:"admin", name:"Admin", email };
+        show("admin");
+        return;
       }
-      state.user = { name, email, refCode: name.slice(0,4).toUpperCase() + "2026" };
-      save();
-      showView("dashboard");
+      let u = db.users.find(x => x.email === email);
+      if (!u) {
+        u = { name, email, pass, balance:20, openTrades:0, lastSpin:"" };
+        db.users.push(u);
+        log(email, "Registered (+$20 welcome bonus)");
+      } else if (u.pass !== pass) { alert("Incorrect password for this demo account."); return; }
+      else { log(email, "Logged in"); }
+      current = u; save(); show("investor");
     });
 
-    function logout() {
-      state.user = null;
-      save();
-      showView("home");
+    function logout() { current = null; show("home"); }
+    function renderInvestor() {
+      const u = db.users.find(x => x.email === current.email);
+      document.getElementById("iName").textContent = u.name;
+      document.getElementById("iBal").textContent = "$" + u.balance.toFixed(2);
+      document.getElementById("iTrades").textContent = u.openTrades;
     }
 
-    function updateDashboard() {
-      document.getElementById("dashUser").textContent = state.user.name;
-      document.getElementById("dashBalance").textContent = "$" + state.balance.toFixed(2);
-      document.getElementById("dashBonus").textContent = "$" + state.bonus.toFixed(2);
-      document.getElementById("dashRefBonus").textContent = "$" + state.refBonus.toFixed(2);
-      document.getElementById("dashInvested").textContent = "$" + state.invested.toFixed(2);
-      document.getElementById("refLinkInput").value = `https://raymanlifestyle.github.io/Investsafe/?ref=${state.user.refCode}`;
-
-      const ctx = document.getElementById("portfolioChart").getContext("2d");
-      if (chart) chart.destroy();
-      chart = new Chart(ctx, {
-        type: "doughnut",
-        data: {
-          labels: ["Available Cash", "Bonuses", "Active Cycles"],
-          datasets: [{
-            data: [Math.max(0, state.balance - state.bonus), state.bonus, state.invested],
-            backgroundColor: ["#00f5a0", "#fbbf24", "#8b5cf6"],
-            borderColor: "#0f172a", borderWidth: 3
-          }]
-        },
-        options: { responsive: true, plugins: { legend: { position: "bottom", labels: { color: "#e2e8f0" } } } }
-      });
-
-      const chatBox = document.getElementById("chatBox");
-      chatBox.innerHTML = state.chats.map(c => `<div class="chat-msg"><strong>${c.author}:</strong> ${c.text}</div>`).join("");
-      chatBox.scrollTop = chatBox.scrollHeight;
-    }
-
-    function openModal(type) {
-      txType = type;
-      document.getElementById("modalTitle").textContent = type === "deposit" ? "Deposit Funds (Demo)" : "Withdraw Funds (Demo)";
-      document.getElementById("txModal").classList.remove("hidden");
-    }
-    function closeModal() { document.getElementById("txModal").classList.add("hidden"); }
-
-    function submitTx() {
-      const amt = Number(document.getElementById("txAmount").value) || 0;
-      if (amt <= 0) return;
-      if (txType === "deposit") {
-        state.balance += amt;
-      } else {
-        if (amt > state.balance) { alert("Insufficient balance for demo withdrawal."); return; }
-        state.balance -= amt;
-      }
-      save();
-      updateDashboard();
-      closeModal();
-    }
-
-    function joinPlan(name, minAmt) {
-      if (state.balance < minAmt) {
-        alert(`You need at least $${minAmt} in your balance for ${name}. Use "+ Deposit Funds" first.`);
-        return;
-      }
-      state.balance -= minAmt;
-      state.invested += minAmt;
-      save();
-      updateDashboard();
-      alert(`${name} activated for $${minAmt}!`);
-    }
-
-    function spinNow() {
-      const today = new Date().toDateString();
-      if (state.lastSpinDate === today) {
-        document.getElementById("spinResult").textContent = "You already spun today! Come back tomorrow.";
-        return;
-      }
-      const prizes = [1, 2, 3, 5, 10, 15];
-      const won = prizes[Math.floor(Math.random() * prizes.length)];
-      const deg = 1440 + Math.floor(Math.random() * 360);
-      document.getElementById("spinWheel").style.transform = `rotate(${deg}deg)`;
-      document.getElementById("spinBtn").disabled = true;
+    function placeTrade(dir) {
+      const u = db.users.find(x => x.email === current.email);
+      const stake = Number(document.getElementById("tStake").value) || 0;
+      const asset = document.getElementById("tAsset").value;
+      if (stake <= 0 || stake > u.balance) { alert("Insufficient balance."); return; }
+      u.balance -= stake; u.openTrades++; const entry = price;
+      log(u.email, `Placed ${dir} $${stake} on ${asset} @ $${entry.toFixed(2)}`);
+      renderInvestor();
+      document.getElementById("tradeStatus").textContent = `${dir} $${stake} open... settling in 5s`;
       setTimeout(() => {
-        state.balance += won;
-        state.bonus += won;
-        state.lastSpinDate = today;
-        save();
-        updateDashboard();
-        document.getElementById("spinResult").textContent = `🎉 You won $${won} bonus!`;
-        document.getElementById("spinBtn").disabled = false;
-      }, 3900);
+        const won = (dir === "CALL" && price >= entry) || (dir === "PUT" && price <= entry);
+        u.openTrades--;
+        if (won) { const payout = stake * 1.8; u.balance += payout; log(u.email, `WON ${asset} (+$${payout.toFixed(2)})`); document.getElementById("tradeStatus").textContent = `Won! +$${payout.toFixed(2)}`; }
+        else { log(u.email, `LOST ${asset} (-$${stake})`); document.getElementById("tradeStatus").textContent = `Lost -$${stake}`; }
+        save(); renderInvestor();
+      }, 5000);
     }
 
-    function copyRef() {
-      const input = document.getElementById("refLinkInput");
-      input.select();
-      navigator.clipboard?.writeText(input.value);
-      alert("Referral link copied!");
+    function reqTx(type) {
+      const amt = Number(document.getElementById("wAmt").value) || 0;
+      if (amt <= 0) return;
+      db.txs.unshift({ id:Date.now(), email:current.email, type, amount:amt, status:"pending" });
+      log(current.email, `Requested ${type} of $${amt}`);
+      save(); alert(`${type} request of $${amt} sent to Admin panel for approval!`);
     }
 
-    document.getElementById("chatForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("chatInput");
-      const text = input.value.trim();
-      if (!text) return;
-      state.chats.push({ author: state.user ? state.user.name : "Guest", text });
-      input.value = "";
-      save();
-      updateDashboard();
-    });
+    function dailySpin() {
+      const u = db.users.find(x => x.email === current.email);
+      const today = new Date().toDateString();
+      if (u.lastSpin === today) { document.getElementById("spinMsg").textContent = "Already spun today!"; return; }
+      const won = [1,2,3,5,10][Math.floor(Math.random()*5)];
+      u.balance += won; u.lastSpin = today;
+      log(u.email, `Won $${won} on Daily Spin`);
+      document.getElementById("spinMsg").textContent = `You won $${won}!`;
+      save(); renderInvestor();
+    }
 
-    showView(state.user ? "dashboard" : "home");
+    function renderAdmin() {
+      document.getElementById("adminTxBody").innerHTML = db.txs.map(t => `
+        <tr><td>${t.email}</td><td>${t.type}</td><td>$${t.amount}</td><td>${t.status}</td>
+        <td>${t.status==="pending" ? `<button class="btn btn-green" onclick="handleTx(${t.id},'approved')">Approve</button> <button class="btn btn-red" onclick="handleTx(${t.id},'rejected')">Reject</button>` : "Done"}</td></tr>
+      `).join("") || `<tr><td colspan="5" class="note">No requests yet.</td></tr>`;
+      document.getElementById("adminUsersBody").innerHTML = db.users.map(u => `<tr><td>${u.name}</td><td>${u.email}</td><td>$${u.balance.toFixed(2)}</td></tr>`).join("") || `<tr><td colspan="3" class="note">No investors yet.</td></tr>`;
+      document.getElementById("adminLogBody").innerHTML = db.logs.slice(0,25).map(l => `<tr><td>${l.time}</td><td>${l.user}</td><td>${l.action}</td></tr>`).join("") || `<tr><td colspan="3" class="note">No activity yet.</td></tr>`;
+    }
+
+    function handleTx(id, status) {
+      const tx = db.txs.find(x => x.id === id);
+      if (!tx || tx.status !== "pending") return;
+      tx.status = status;
+      const u = db.users.find(x => x.email === tx.email);
+      if (status === "approved" && u) {
+        if (tx.type === "deposit") u.balance += tx.amount;
+        else u.balance = Math.max(0, u.balance - tx.amount);
+      }
+      log("admin", `${status.toUpperCase()} ${tx.type} $${tx.amount} for ${tx.email}`);
+      save(); renderAdmin();
+    }
   </script>
 </body>
 </html>
